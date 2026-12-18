@@ -26,6 +26,25 @@ const JsonFormatterPage = React.lazy(() => import('./pages/tools/JsonFormatterPa
 const TextComparisonPage = React.lazy(() => import('./pages/tools/TextComparisonPage'));
 const GstCalculatorPage = React.lazy(() => import('./pages/tools/GstCalculatorPage'));
 const EmiCalculatorPage = React.lazy(() => import('./pages/tools/EmiCalculatorPage'));
+const ImageToPngPage = React.lazy(() => import('./pages/tools/ImageToPngPage'));
+const ImageToJpgPage = React.lazy(() => import('./pages/tools/ImageToJpgPage'));
+const ImageToGifPage = React.lazy(() => import('./pages/tools/ImageToGifPage'));
+const WordToPdfPage = React.lazy(() => import('./pages/tools/WordToPdfPage'));
+const PdfToWordPage = React.lazy(() => import('./pages/tools/PdfToWordPage'));
+const PdfToTxtPage = React.lazy(() => import('./pages/tools/PdfToTxtPage'));
+const WordToTxtPage = React.lazy(() => import('./pages/tools/WordToTxtPage'));
+const DocToDocxPage = React.lazy(() => import('./pages/tools/DocToDocxPage'));
+const DocxToHtmlPage = React.lazy(() => import('./pages/tools/DocxToHtmlPage'));
+const ExcelToPdfPage = React.lazy(() => import('./pages/tools/ExcelToPdfPage'));
+const ExcelToCsvPage = React.lazy(() => import('./pages/tools/ExcelToCsvPage'));
+const CsvToExcelPage = React.lazy(() => import('./pages/tools/CsvToExcelPage'));
+const CsvToPdfPage = React.lazy(() => import('./pages/tools/CsvToPdfPage'));
+const PowerpointToPdfPage = React.lazy(() => import('./pages/tools/PowerpointToPdfPage'));
+const PdfToPowerpointPage = React.lazy(() => import('./pages/tools/PdfToPowerpointPage'));
+const HtmlToPdfPage = React.lazy(() => import('./pages/tools/HtmlToPdfPage'));
+const MarkdownToHtmlPage = React.lazy(() => import('./pages/tools/MarkdownToHtmlPage'));
+const JsonToCsvPage = React.lazy(() => import('./pages/tools/JsonToCsvPage'));
+const JsonToXmlPage = React.lazy(() => import('./pages/tools/JsonToXmlPage'));
 const InfoPage = React.lazy(() => import('./pages/InfoPage'));
 
 function RouteLoadingFallback() {
@@ -67,6 +86,7 @@ function NotFoundView() {
 }
 
 const VALID_CATEGORIES = new Set<CategoryId>([
+  'file-converters',
   'pdf-tools',
   'image-tools',
   'text-tools',
@@ -126,6 +146,44 @@ function AppRoutes() {
         return <GstCalculatorPage />;
       case '/tools/emi-calculator':
         return <EmiCalculatorPage />;
+      case '/tools/image-to-png':
+        return <ImageToPngPage />;
+      case '/tools/image-to-jpg':
+        return <ImageToJpgPage />;
+      case '/tools/image-to-gif':
+        return <ImageToGifPage />;
+      case '/tools/word-to-pdf':
+        return <WordToPdfPage />;
+      case '/tools/pdf-to-word':
+        return <PdfToWordPage />;
+      case '/tools/pdf-to-txt':
+        return <PdfToTxtPage />;
+      case '/tools/word-to-txt':
+        return <WordToTxtPage />;
+      case '/tools/doc-to-docx':
+        return <DocToDocxPage />;
+      case '/tools/docx-to-html':
+        return <DocxToHtmlPage />;
+      case '/tools/excel-to-pdf':
+        return <ExcelToPdfPage />;
+      case '/tools/excel-to-csv':
+        return <ExcelToCsvPage />;
+      case '/tools/csv-to-excel':
+        return <CsvToExcelPage />;
+      case '/tools/csv-to-pdf':
+        return <CsvToPdfPage />;
+      case '/tools/powerpoint-to-pdf':
+        return <PowerpointToPdfPage />;
+      case '/tools/pdf-to-powerpoint':
+        return <PdfToPowerpointPage />;
+      case '/tools/html-to-pdf':
+        return <HtmlToPdfPage />;
+      case '/tools/markdown-to-html':
+        return <MarkdownToHtmlPage />;
+      case '/tools/json-to-csv':
+        return <JsonToCsvPage />;
+      case '/tools/json-to-xml':
+        return <JsonToXmlPage />;
       case '/about':
         return <InfoPage kind="about" />;
       case '/contact':

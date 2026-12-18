@@ -1,3 +1,5 @@
+import { applyPalette, GIFEncoder, quantize } from 'gifenc';
+
 export type OutputImageFormat = 'auto' | 'image/jpeg' | 'image/webp' | 'image/png';
 
 export const ALLOWED_IMAGE_MIME_TYPES = new Set([
@@ -5,6 +7,15 @@ export const ALLOWED_IMAGE_MIME_TYPES = new Set([
   'image/jpg',
   'image/png',
   'image/webp',
+]);
+
+export const BROAD_IMAGE_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/bmp',
 ]);
 
 export const MAX_IMAGE_FILE_BYTES = 50 * 1024 * 1024; // 50 MB
@@ -31,6 +42,22 @@ export function validateImageFile(file: File): string | null {
 
   if (!ALLOWED_IMAGE_MIME_TYPES.has(normalizedType) && !hasValidExt) {
     return 'Unsupported file format. Please upload a JPG, JPEG, PNG, or WebP image.';
+  }
+  if (file.size === 0) {
+    return 'This file appears to be empty. Please choose a valid image.';
+  }
+  if (file.size > MAX_IMAGE_FILE_BYTES) {
+    return 'File is larger than 50 MB. Please choose a smaller image for browser processing.';
+  }
+  return null;
+}
+
+export function validateBroadImageFile(file: File): string | null {
+  const normalizedType = file.type.toLowerCase();
+  const hasValidExt = /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name);
+
+  if (!BROAD_IMAGE_MIME_TYPES.has(normalizedType) && !hasValidExt) {
+    return 'Unsupported image format. Please upload a JPG, JPEG, PNG, WebP, GIF, or BMP image.';
   }
   if (file.size === 0) {
     return 'This file appears to be empty. Please choose a valid image.';
@@ -265,3 +292,43 @@ export function stripFileExtension(filename: string): string {
   return filename.replace(/\.[^.]+$/, '') || 'image';
 }
 
+export async function convertImageToGifInBrowser(
+  loaded: LoadedImage,
+  options?: { maxColors?: number; backgroundColor?: string }
+): Promise<ProcessedImageResult> {
+  const maxColors = Math.min(256, Math.max(16, options?.maxColors ?? 256));
+  const backgroundColor = options?.backgroundColor ?? '#FFFFFF';
+
+  const canvas = document.createElement('canvas');
+  canvas.width = loaded.width;
+  canvas.height = loaded.height;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Canvas 2D context is not available in this browser.');
+  }
+
+  ctx.fillStyle = backgroundColor;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(loaded.image, 0, 0, canvas.width, canvas.height);
+
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const palette = quantize(imageData.data, maxColors);
+  const index = applyPalette(imageData.data, palette);
+
+  const gif = GIFEncoder();
+  gif.writeFrame(index, canvas.width, canvas.height, { palette });
+  gif.finish();
+
+  const bytes = gif.bytes();
+  const blob = new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
+
+  return {
+    blob,
+    objectUrl: URL.createObjectURL(blob),
+    width: canvas.width,
+    height: canvas.height,
+    mimeType: 'image/gif',
+    extension: 'gif',
+  };
+}

@@ -2,7 +2,7 @@ import { ArrowRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { AdSlot } from '../components/AdSlot';
 import { ToolIcon } from '../components/ToolIcon';
-import { CATEGORIES, CategoryId, getCategoryById, TOOLS } from '../config/tools';
+import { CATEGORIES, CategoryId, getCategoryById, toolBelongsToCategory, TOOLS } from '../config/tools';
 import { Link, useRouter } from '../lib/router';
 import { useSeo } from '../lib/seo';
 
@@ -33,7 +33,8 @@ export default function AllToolsPage({ initialCategory }: AllToolsPageProps) {
   const visibleTools = useMemo(() => {
     const q = query.trim().toLowerCase();
     return TOOLS.filter((tool) => {
-      const matchesCat = activeCategory === 'all' || tool.categoryId === activeCategory;
+      const matchesCat =
+        activeCategory === 'all' || toolBelongsToCategory(tool, activeCategory);
       if (!matchesCat) return false;
       if (!q) return true;
       return (
@@ -89,7 +90,7 @@ export default function AllToolsPage({ initialCategory }: AllToolsPageProps) {
           All Tools ({TOOLS.length})
         </button>
         {CATEGORIES.map((cat) => {
-          const count = TOOLS.filter((t) => t.categoryId === cat.id).length;
+          const count = TOOLS.filter((t) => toolBelongsToCategory(t, cat.id)).length;
           const active = activeCategory === cat.id;
           return (
             <button

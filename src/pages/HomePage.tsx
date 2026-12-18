@@ -12,7 +12,7 @@ import {
 import React, { useMemo, useState } from 'react';
 import { AdSlot } from '../components/AdSlot';
 import { CategoryIcon, ToolIcon } from '../components/ToolIcon';
-import { CATEGORIES, FAQ_ITEMS, TOOLS, WHY_TOOLNEST_ITEMS } from '../config/tools';
+import { CATEGORIES, FAQ_ITEMS, toolBelongsToCategory, TOOLS, WHY_TOOLNEST_ITEMS } from '../config/tools';
 import { Link, useRouter } from '../lib/router';
 import { useSeo } from '../lib/seo';
 
@@ -266,9 +266,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {CATEGORIES.map((category) => {
-              const count = TOOLS.filter((t) => t.categoryId === category.id).length;
+              const count = TOOLS.filter((t) => toolBelongsToCategory(t, category.id)).length;
               return (
                 <Link
                   key={category.id}
@@ -336,23 +336,32 @@ export default function HomePage() {
           <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-white">
-                Recently Added Tools
+                Recently Added File Converters
               </h2>
               <p className="mt-1.5 text-sm text-[#64748B] sm:text-base dark:text-slate-400">
-                12 new PDF, image conversion, developer, text diff, and finance tools added to ToolNest.
+                19 new browser-side converters for Word, PDF, Excel, CSV, PowerPoint, images, HTML, Markdown, and JSON.
               </p>
             </div>
-            <Link
-              to="/tools"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline dark:text-blue-400 whitespace-nowrap"
-            >
-              View all {TOOLS.length} tools
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/category/file-converters"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7C3AED] hover:underline dark:text-purple-400 whitespace-nowrap"
+              >
+                All File Converters
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/tools"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline dark:text-blue-400 whitespace-nowrap"
+              >
+                View all {TOOLS.length} tools
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {recentTools.map((tool) => (
+            {recentTools.slice(0, 8).map((tool) => (
               <Link
                 key={tool.id}
                 to={tool.path}

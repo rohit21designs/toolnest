@@ -7,6 +7,7 @@ import { BrandMark } from './BrandMark';
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'All Tools', to: '/tools' },
+  { label: 'File Converters', to: '/category/file-converters' },
   { label: 'PDF Tools', to: '/category/pdf-tools' },
   { label: 'Image Tools', to: '/category/image-tools' },
   { label: 'Text Tools', to: '/category/text-tools' },
@@ -25,7 +26,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 h-16 border-b border-slate-200/90 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-[#0B1120]/95">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-8 px-4 sm:px-6">
+      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
@@ -35,7 +36,7 @@ export function Header() {
           <BrandMark />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Primary navigation">
+        <nav className="hidden lg:flex items-center gap-5" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.to);
             return (

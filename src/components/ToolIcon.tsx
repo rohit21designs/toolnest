@@ -6,9 +6,12 @@ import {
   CaseSensitive,
   Code2,
   Combine,
+  FileCode2,
   FileDown,
   FileImage,
+  FileSpreadsheet,
   FileText,
+  FileType2,
   GitCompare,
   Image as ImageIcon,
   Landmark,
@@ -16,8 +19,10 @@ import {
   Maximize2,
   Minimize2,
   Percent,
+  Presentation,
   Receipt,
   Scissors,
+  Table,
   Type,
 } from 'lucide-react';
 import { CategoryMeta, ToolIconName } from '../config/tools';
@@ -62,6 +67,18 @@ export function ToolIcon({
       return <Receipt className={className} aria-hidden="true" />;
     case 'landmark':
       return <Landmark className={className} aria-hidden="true" />;
+    case 'file-spreadsheet':
+      return <FileSpreadsheet className={className} aria-hidden="true" />;
+    case 'presentation':
+      return <Presentation className={className} aria-hidden="true" />;
+    case 'file-code':
+      return <FileCode2 className={className} aria-hidden="true" />;
+    case 'table':
+      return <Table className={className} aria-hidden="true" />;
+    case 'file-type':
+      return <FileType2 className={className} aria-hidden="true" />;
+    case 'image':
+      return <ImageIcon className={className} aria-hidden="true" />;
   }
 }
 
@@ -73,6 +90,8 @@ export function CategoryIcon({
   className?: string;
 }) {
   switch (name) {
+    case 'arrow-left-right':
+      return <ArrowLeftRight className={className} aria-hidden="true" />;
     case 'file-text':
       return <FileText className={className} aria-hidden="true" />;
     case 'image':

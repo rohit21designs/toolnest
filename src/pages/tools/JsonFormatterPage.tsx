@@ -226,7 +226,7 @@ export default function JsonFormatterPage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder='Paste raw JSON here, e.g. {"hello": "world"}'
-                className="w-full resize-y rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 font-mono text-xs sm:text-sm leading-relaxed text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100"
+                className="w-full resize-y rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 font-mono text-xs sm:text-sm leading-relaxed text-[#0F172A] placeholder:text-[#64748B] caret-[#2563EB] selection:bg-blue-200 selection:text-[#0F172A] transition-colors hover:border-slate-300 hover:bg-white focus:border-[#2563EB] focus:bg-white focus:text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus-visible:border-[#2563EB] focus-visible:bg-white focus-visible:text-[#0F172A] focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 active:bg-white active:text-[#0F172A] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-[#64748B] disabled:opacity-70 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:caret-blue-400 dark:selection:bg-blue-500/40 dark:selection:text-white dark:hover:border-slate-600 dark:hover:bg-slate-950 dark:focus:border-blue-500 dark:focus:bg-slate-950 dark:focus:text-slate-100 dark:focus:ring-blue-500/25 dark:focus-visible:border-blue-500 dark:focus-visible:bg-slate-950 dark:focus-visible:text-slate-100 dark:focus-visible:ring-blue-500/30 dark:active:bg-slate-950 dark:active:text-slate-100 dark:disabled:bg-slate-900 dark:disabled:text-slate-500"
               />
             </div>
 
@@ -244,7 +244,7 @@ export default function JsonFormatterPage() {
                 spellCheck={false}
                 value={displayedOutput}
                 placeholder="Validated and formatted JSON output will appear here..."
-                className="w-full resize-y rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 font-mono text-xs sm:text-sm leading-relaxed text-[#0F172A] focus:outline-none dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100"
+                className="w-full resize-y rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 font-mono text-xs sm:text-sm leading-relaxed text-[#0F172A] placeholder:text-[#64748B] selection:bg-blue-200 selection:text-[#0F172A] transition-colors hover:border-slate-300 focus:border-[#2563EB] focus:bg-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 active:bg-[#F8FAFC] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-[#64748B] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:selection:bg-blue-500/40 dark:selection:text-white dark:hover:border-slate-600 dark:focus:border-blue-500 dark:focus:bg-slate-950 dark:focus:text-slate-100 dark:focus:ring-blue-500/25 dark:focus-visible:border-blue-500 dark:focus-visible:bg-slate-950 dark:focus-visible:ring-blue-500/30 dark:active:bg-slate-950 dark:disabled:bg-slate-900 dark:disabled:text-slate-500"
               />
             </div>
           </div>

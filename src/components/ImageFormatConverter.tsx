@@ -4,15 +4,23 @@ import { ToolLayout } from './ToolLayout';
 import { ToolMeta } from '../config/tools';
 import {
   convertImageFormatInBrowser,
+  convertImageToGifInBrowser,
   formatFileSize,
   LoadedImage,
   loadImageFromFile,
   MAX_IMAGE_FILE_BYTES,
   ProcessedImageResult,
   stripFileExtension,
+  validateBroadImageFile,
 } from '../utils/imageTools';
 
-export type ConverterKind = 'jpg-to-png' | 'png-to-jpg' | 'image-to-webp';
+export type ConverterKind =
+  | 'jpg-to-png'
+  | 'png-to-jpg'
+  | 'image-to-webp'
+  | 'image-to-png'
+  | 'image-to-jpg'
+  | 'image-to-gif';
 
 interface ImageFormatConverterProps {
   tool: ToolMeta;
@@ -26,6 +34,8 @@ const BG_PRESETS = [
   { label: 'Dark Navy', value: '#0F172A' },
 ];
 
+const GIF_COLOR_OPTIONS = [64, 128, 256];
+
 export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -33,20 +43,27 @@ export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) 
   const [loadedImage, setLoadedImage] = useState<LoadedImage | null>(null);
   const [converted, setConverted] = useState<ProcessedImageResult | null>(null);
   const [quality, setQuality] = useState<number>(kind === 'image-to-webp' ? 85 : 92);
+  const [gifColors, setGifColors] = useState<number>(256);
   const [bgColor, setBgColor] = useState<string>('#FFFFFF');
   const [isDragging, setIsDragging] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const targetMime: 'image/png' | 'image/jpeg' | 'image/webp' =
-    kind === 'jpg-to-png' ? 'image/png' : kind === 'png-to-jpg' ? 'image/jpeg' : 'image/webp';
+  const isGif = kind === 'image-to-gif';
+  const isJpgTarget = kind === 'png-to-jpg' || kind === 'image-to-jpg';
+  const isPngTarget = kind === 'jpg-to-png' || kind === 'image-to-png';
+  const targetMime: 'image/png' | 'image/jpeg' | 'image/webp' = isPngTarget
+    ? 'image/png'
+    : isJpgTarget
+      ? 'image/jpeg'
+      : 'image/webp';
 
   const acceptAttr =
     kind === 'jpg-to-png'
       ? 'image/jpeg,image/jpg,.jpg,.jpeg'
       : kind === 'png-to-jpg'
         ? 'image/png,.png'
-        : 'image/jpeg,image/jpg,image/png,image/webp,.jpg,.jpeg,.png,.webp';
+        : 'image/jpeg,image/jpg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.gif,.bmp';
 
   useEffect(() => {
     return () => {
@@ -73,34 +90,29 @@ export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) 
       if (type !== 'image/jpeg' && type !== 'image/jpg' && !/\.(jpe?g)$/i.test(name)) {
         return 'Please upload a JPG or JPEG image for JPG to PNG conversion.';
       }
-    } else if (kind === 'png-to-jpg') {
+      return null;
+    }
+    if (kind === 'png-to-jpg') {
       if (type !== 'image/png' && !/\.png$/i.test(name)) {
         return 'Please upload a PNG image for PNG to JPG conversion.';
       }
-    } else {
-      if (
-        type !== 'image/jpeg' &&
-        type !== 'image/jpg' &&
-        type !== 'image/png' &&
-        type !== 'image/webp' &&
-        !/\.(jpe?g|png|webp)$/i.test(name)
-      ) {
-        return 'Please upload a JPG, JPEG, PNG, or WebP image.';
-      }
+      return null;
     }
-    return null;
+    return validateBroadImageFile(file);
   };
 
   const runConversion = useCallback(
-    async (loaded: LoadedImage, q: number, bg: string) => {
+    async (loaded: LoadedImage, q: number, bg: string, colors: number) => {
       setIsProcessing(true);
       setError(null);
       try {
-        const res = await convertImageFormatInBrowser(loaded, {
-          targetMime,
-          qualityPercent: q,
-          backgroundColor: bg,
-        });
+        const res = isGif
+          ? await convertImageToGifInBrowser(loaded, { maxColors: colors, backgroundColor: bg })
+          : await convertImageFormatInBrowser(loaded, {
+              targetMime,
+              qualityPercent: q,
+              backgroundColor: bg,
+            });
         setConverted(res);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to convert image.');
@@ -108,7 +120,7 @@ export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) 
         setIsProcessing(false);
       }
     },
-    [targetMime]
+    [isGif, targetMime]
   );
 
   const handleFileSelected = async (file: File) => {
@@ -124,11 +136,16 @@ export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) 
       const loaded = await loadImageFromFile(file);
       setSourceFile(file);
       setLoadedImage(loaded);
-      const res = await convertImageFormatInBrowser(loaded, {
-        targetMime,
-        qualityPercent: quality,
-        backgroundColor: bgColor,
-      });
+      const res = isGif
+        ? await convertImageToGifInBrowser(loaded, {
+            maxColors: gifColors,
+            backgroundColor: bgColor,
+          })
+        : await convertImageFormatInBrowser(loaded, {
+            targetMime,
+            qualityPercent: quality,
+            backgroundColor: bgColor,
+          });
       setConverted(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not decode image.');
@@ -140,10 +157,10 @@ export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) 
   useEffect(() => {
     if (!loadedImage) return;
     const timer = setTimeout(() => {
-      runConversion(loadedImage, quality, bgColor);
+      runConversion(loadedImage, quality, bgColor, gifColors);
     }, 100);
     return () => clearTimeout(timer);
-  }, [quality, bgColor, loadedImage, runConversion]);
+  }, [quality, bgColor, gifColors, loadedImage, runConversion]);
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -174,14 +191,26 @@ export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) 
       ? 'Drop a JPG or JPEG image here'
       : kind === 'png-to-jpg'
         ? 'Drop a PNG image here'
-        : 'Drop a JPG or PNG image here';
+        : isPngTarget
+          ? 'Drop an image to convert to PNG'
+          : isJpgTarget
+            ? 'Drop an image to convert to JPG'
+            : isGif
+              ? 'Drop an image to encode as GIF'
+              : 'Drop a JPG, PNG, GIF, or BMP image here';
 
   const dropDesc =
     kind === 'jpg-to-png'
       ? 'Converts JPG/JPEG to lossless PNG while preserving exact pixel dimensions.'
       : kind === 'png-to-jpg'
         ? 'Converts PNG to JPG locally with custom background color support for transparency.'
-        : 'Converts JPG, JPEG, or PNG to lightweight WebP locally inside your browser.';
+        : isPngTarget
+          ? 'Supports JPG, JPEG, WebP, GIF, and BMP inputs—exported as lossless PNG with exact pixel dimensions.'
+          : isJpgTarget
+            ? 'Supports PNG, WebP, GIF, BMP, and JPG inputs with transparency fill color and quality slider.'
+            : isGif
+              ? 'Encodes JPG, PNG, WebP, or BMP images into real GIF89a files using browser-side palette quantization.'
+              : 'Converts JPG, PNG, GIF, or BMP images to lightweight WebP locally inside your browser.';
 
   return (
     <ToolLayout tool={tool}>
@@ -265,16 +294,18 @@ export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) 
                 </button>
               </div>
 
-              {kind === 'png-to-jpg' && (
+              {(isJpgTarget || isGif) && (
                 <div>
                   <label
-                    htmlFor="png-jpg-bg-color"
+                    htmlFor={`bg-color-${kind}`}
                     className="mb-2 block text-sm font-medium text-[#0F172A] dark:text-white"
                   >
                     Transparency Background Color
                   </label>
                   <p className="mb-2.5 text-xs text-[#64748B] dark:text-slate-400">
-                    JPG does not support transparency. Transparent PNG pixels will be filled with this color.
+                    {isJpgTarget
+                      ? 'JPG does not support transparency. Transparent areas will be filled with this color.'
+                      : 'Transparent areas are flattened onto this backdrop before GIF palette quantization.'}
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
                     {BG_PRESETS.map((preset) => (
@@ -298,7 +329,7 @@ export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) 
                     ))}
                     <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                       <input
-                        id="png-jpg-bg-color"
+                        id={`bg-color-${kind}`}
                         type="color"
                         value={bgColor}
                         onChange={(e) => setBgColor(e.target.value)}
@@ -310,30 +341,54 @@ export function ImageFormatConverter({ tool, kind }: ImageFormatConverterProps) 
                 </div>
               )}
 
-              {kind !== 'jpg-to-png' && (
+              {isGif ? (
                 <div>
-                  <div className="mb-2 flex items-center justify-between">
-                    <label
-                      htmlFor={`quality-slider-${kind}`}
-                      className="text-sm font-medium text-[#0F172A] dark:text-white"
-                    >
-                      {kind === 'png-to-jpg' ? 'JPG Quality' : 'WebP Quality'}
-                    </label>
-                    <span className="font-mono text-sm font-semibold text-[#2563EB] tabular-nums dark:text-blue-400">
-                      {quality}%
-                    </span>
+                  <div className="mb-2 text-sm font-medium text-[#0F172A] dark:text-white">
+                    GIF Color Palette Size
                   </div>
-                  <input
-                    id={`quality-slider-${kind}`}
-                    type="range"
-                    min={10}
-                    max={100}
-                    step={1}
-                    value={quality}
-                    onChange={(e) => setQuality(Number(e.target.value))}
-                    className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-[#2563EB] dark:bg-slate-700"
-                  />
+                  <div className="grid grid-cols-3 gap-2">
+                    {GIF_COLOR_OPTIONS.map((count) => (
+                      <button
+                        key={count}
+                        type="button"
+                        onClick={() => setGifColors(count)}
+                        className={`min-h-[38px] rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                          gifColors === count
+                            ? 'border-[#2563EB] bg-blue-50/80 text-[#2563EB] dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-300'
+                            : 'border-slate-200 bg-[#F8FAFC] text-[#0F172A] hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                        }`}
+                      >
+                        {count} colors
+                      </button>
+                    ))}
+                  </div>
                 </div>
+              ) : (
+                !isPngTarget && (
+                  <div>
+                    <div className="mb-2 flex items-center justify-between">
+                      <label
+                        htmlFor={`quality-slider-${kind}`}
+                        className="text-sm font-medium text-[#0F172A] dark:text-white"
+                      >
+                        {isJpgTarget ? 'JPG Quality' : 'WebP Quality'}
+                      </label>
+                      <span className="font-mono text-sm font-semibold text-[#2563EB] tabular-nums dark:text-blue-400">
+                        {quality}%
+                      </span>
+                    </div>
+                    <input
+                      id={`quality-slider-${kind}`}
+                      type="range"
+                      min={10}
+                      max={100}
+                      step={1}
+                      value={quality}
+                      onChange={(e) => setQuality(Number(e.target.value))}
+                      className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-[#2563EB] dark:bg-slate-700"
+                    />
+                  </div>
+                )
               )}
 
               <div className="grid grid-cols-2 gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
