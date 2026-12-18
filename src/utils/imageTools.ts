@@ -217,6 +217,51 @@ export async function resizeImageInBrowser(
   };
 }
 
+export interface ConvertFormatOptions {
+  targetMime: 'image/png' | 'image/jpeg' | 'image/webp';
+  qualityPercent?: number;
+  backgroundColor?: string;
+}
+
+export async function convertImageFormatInBrowser(
+  loaded: LoadedImage,
+  options: ConvertFormatOptions
+): Promise<ProcessedImageResult> {
+  const { targetMime, qualityPercent = 92, backgroundColor = '#FFFFFF' } = options;
+  const canvas = document.createElement('canvas');
+  canvas.width = loaded.width;
+  canvas.height = loaded.height;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Canvas 2D context is not available in this browser.');
+  }
+
+  if (targetMime === 'image/jpeg') {
+    ctx.fillStyle = backgroundColor;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  ctx.drawImage(loaded.image, 0, 0, canvas.width, canvas.height);
+
+  const clampedQuality = Math.min(1, Math.max(0.05, qualityPercent / 100));
+  const blob = await canvasToBlobAsync(
+    canvas,
+    targetMime,
+    targetMime === 'image/png' ? undefined : clampedQuality
+  );
+
+  return {
+    blob,
+    objectUrl: URL.createObjectURL(blob),
+    width: canvas.width,
+    height: canvas.height,
+    mimeType: targetMime,
+    extension: getExtensionFromMime(targetMime),
+  };
+}
+
 export function stripFileExtension(filename: string): string {
   return filename.replace(/\.[^.]+$/, '') || 'image';
 }
+

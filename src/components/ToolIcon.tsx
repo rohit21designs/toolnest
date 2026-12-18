@@ -1,22 +1,32 @@
 import {
+  ArrowLeftRight,
+  Braces,
   Calculator,
   Calendar,
   CaseSensitive,
   Code2,
+  Combine,
+  FileDown,
+  FileImage,
   FileText,
+  GitCompare,
   Image as ImageIcon,
+  Landmark,
+  ListFilter,
   Maximize2,
   Minimize2,
   Percent,
+  Receipt,
+  Scissors,
   Type,
 } from 'lucide-react';
-import { CategoryMeta, ToolMeta } from '../config/tools';
+import { CategoryMeta, ToolIconName } from '../config/tools';
 
 export function ToolIcon({
   name,
   className = 'w-5 h-5',
 }: {
-  name: ToolMeta['iconName'];
+  name: ToolIconName;
   className?: string;
 }) {
   switch (name) {
@@ -32,6 +42,26 @@ export function ToolIcon({
       return <Percent className={className} aria-hidden="true" />;
     case 'calendar':
       return <Calendar className={className} aria-hidden="true" />;
+    case 'combine':
+      return <Combine className={className} aria-hidden="true" />;
+    case 'scissors':
+      return <Scissors className={className} aria-hidden="true" />;
+    case 'file-image':
+      return <FileImage className={className} aria-hidden="true" />;
+    case 'file-down':
+      return <FileDown className={className} aria-hidden="true" />;
+    case 'arrow-left-right':
+      return <ArrowLeftRight className={className} aria-hidden="true" />;
+    case 'list-filter':
+      return <ListFilter className={className} aria-hidden="true" />;
+    case 'braces':
+      return <Braces className={className} aria-hidden="true" />;
+    case 'git-compare':
+      return <GitCompare className={className} aria-hidden="true" />;
+    case 'receipt':
+      return <Receipt className={className} aria-hidden="true" />;
+    case 'landmark':
+      return <Landmark className={className} aria-hidden="true" />;
   }
 }
 

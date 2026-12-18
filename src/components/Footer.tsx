@@ -12,21 +12,25 @@ const LEGAL_LINKS = [
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const popularTools = TOOLS.filter((t) => t.isPopular);
 
   return (
     <footer className="border-t border-slate-200 bg-[#F8FAFC] text-[#64748B] dark:border-slate-800 dark:bg-[#080D1A] dark:text-slate-400">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-3">
-            <Link to="/" className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]">
+            <Link
+              to="/"
+              className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            >
               <BrandMark />
             </Link>
             <p className="text-sm font-medium text-[#0F172A] dark:text-slate-200">
               Free tools. Simple solutions.
             </p>
             <p className="max-w-sm text-sm leading-relaxed">
-              Fast, browser-side utilities for text, images, and everyday calculations. Built for
-              privacy and ease of use on desktop and mobile.
+              Fast, browser-side utilities for PDFs, images, text, code, and everyday calculations.
+              Built for privacy and ease of use on desktop and mobile.
             </p>
           </div>
 
@@ -35,7 +39,7 @@ export function Footer() {
               Popular Tools
             </h3>
             <ul className="grid grid-cols-1 gap-2 text-sm">
-              {TOOLS.map((tool) => (
+              {popularTools.map((tool) => (
                 <li key={tool.id}>
                   <Link
                     to={tool.path}
@@ -45,6 +49,14 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/tools"
+                  className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+                >
+                  All {TOOLS.length} Tools →
+                </Link>
+              </li>
             </ul>
           </div>
 

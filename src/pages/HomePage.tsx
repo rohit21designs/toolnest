@@ -172,7 +172,7 @@ export default function HomePage() {
                     </ul>
                   ) : (
                     <div className="px-4 py-5 text-center text-sm text-[#64748B] dark:text-slate-400">
-                      No matching tools for &ldquo;{searchQuery}&rdquo;. Try Word Counter, Image Compressor, or Age Calculator.
+                      No matching tools for &ldquo;{searchQuery}&rdquo;. Try Merge PDF, PNG to JPG, JSON Formatter, or GST Calculator.
                     </div>
                   )}
                 </div>
@@ -208,20 +208,20 @@ export default function HomePage() {
               Popular Tools
             </h2>
             <p className="mt-1.5 text-sm text-[#64748B] sm:text-base dark:text-slate-400">
-              Six ready-to-use utilities designed for speed, accuracy, and complete privacy.
+              Frequently used utilities across PDFs, images, text, code, and finance—100% browser-side.
             </p>
           </div>
           <Link
             to="/tools"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline dark:text-blue-400 whitespace-nowrap"
           >
-            Browse all tools
+            Browse all {TOOLS.length} tools
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {TOOLS.map((tool) => (
+          {TOOLS.filter((t) => t.isPopular).map((tool) => (
             <Link
               key={tool.id}
               to={tool.path}
@@ -339,9 +339,16 @@ export default function HomePage() {
                 Recently Added Tools
               </h2>
               <p className="mt-1.5 text-sm text-[#64748B] sm:text-base dark:text-slate-400">
-                Latest browser-based image and calculation utilities launched in Version 1.
+                12 new PDF, image conversion, developer, text diff, and finance tools added to ToolNest.
               </p>
             </div>
+            <Link
+              to="/tools"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline dark:text-blue-400 whitespace-nowrap"
+            >
+              View all {TOOLS.length} tools
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

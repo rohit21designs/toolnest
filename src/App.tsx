@@ -14,6 +14,18 @@ const ImageCompressorPage = React.lazy(() => import('./pages/tools/ImageCompress
 const ImageResizerPage = React.lazy(() => import('./pages/tools/ImageResizerPage'));
 const PercentageCalculatorPage = React.lazy(() => import('./pages/tools/PercentageCalculatorPage'));
 const AgeCalculatorPage = React.lazy(() => import('./pages/tools/AgeCalculatorPage'));
+const MergePdfPage = React.lazy(() => import('./pages/tools/MergePdfPage'));
+const SplitPdfPage = React.lazy(() => import('./pages/tools/SplitPdfPage'));
+const ImagesToPdfPage = React.lazy(() => import('./pages/tools/ImagesToPdfPage'));
+const PdfCompressorPage = React.lazy(() => import('./pages/tools/PdfCompressorPage'));
+const JpgToPngPage = React.lazy(() => import('./pages/tools/JpgToPngPage'));
+const PngToJpgPage = React.lazy(() => import('./pages/tools/PngToJpgPage'));
+const ImageToWebpPage = React.lazy(() => import('./pages/tools/ImageToWebpPage'));
+const DuplicateLineRemoverPage = React.lazy(() => import('./pages/tools/DuplicateLineRemoverPage'));
+const JsonFormatterPage = React.lazy(() => import('./pages/tools/JsonFormatterPage'));
+const TextComparisonPage = React.lazy(() => import('./pages/tools/TextComparisonPage'));
+const GstCalculatorPage = React.lazy(() => import('./pages/tools/GstCalculatorPage'));
+const EmiCalculatorPage = React.lazy(() => import('./pages/tools/EmiCalculatorPage'));
 const InfoPage = React.lazy(() => import('./pages/InfoPage'));
 
 function RouteLoadingFallback() {
@@ -34,7 +46,7 @@ function NotFoundView() {
         Page not found
       </h1>
       <p className="mt-3 text-sm text-[#64748B] dark:text-slate-400">
-        The page or tool route you requested could not be found. Explore our six active tools below.
+        The page or tool route you requested could not be found. Explore our active tools below.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link
@@ -90,6 +102,30 @@ function AppRoutes() {
         return <PercentageCalculatorPage />;
       case '/tools/age-calculator':
         return <AgeCalculatorPage />;
+      case '/tools/merge-pdf':
+        return <MergePdfPage />;
+      case '/tools/split-pdf':
+        return <SplitPdfPage />;
+      case '/tools/images-to-pdf':
+        return <ImagesToPdfPage />;
+      case '/tools/pdf-compressor':
+        return <PdfCompressorPage />;
+      case '/tools/jpg-to-png':
+        return <JpgToPngPage />;
+      case '/tools/png-to-jpg':
+        return <PngToJpgPage />;
+      case '/tools/image-to-webp':
+        return <ImageToWebpPage />;
+      case '/tools/duplicate-line-remover':
+        return <DuplicateLineRemoverPage />;
+      case '/tools/json-formatter':
+        return <JsonFormatterPage />;
+      case '/tools/text-comparison':
+        return <TextComparisonPage />;
+      case '/tools/gst-calculator':
+        return <GstCalculatorPage />;
+      case '/tools/emi-calculator':
+        return <EmiCalculatorPage />;
       case '/about':
         return <InfoPage kind="about" />;
       case '/contact':

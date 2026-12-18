@@ -39,7 +39,8 @@ export default function AllToolsPage({ initialCategory }: AllToolsPageProps) {
       return (
         tool.name.toLowerCase().includes(q) ||
         tool.shortDescription.toLowerCase().includes(q) ||
-        tool.categoryName.toLowerCase().includes(q)
+        tool.categoryName.toLowerCase().includes(q) ||
+        tool.keywords.some((kw) => kw.toLowerCase().includes(q))
       );
     });
   }, [activeCategory, query]);
@@ -141,14 +142,10 @@ export default function AllToolsPage({ initialCategory }: AllToolsPageProps) {
       ) : (
         <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-10 text-center dark:border-slate-800 dark:bg-slate-900/50">
           <h2 className="font-display text-lg font-bold text-[#0F172A] dark:text-white">
-            {categoryMeta && TOOLS.filter((t) => t.categoryId === categoryMeta.id).length === 0
-              ? `${categoryMeta.name} are on the roadmap`
-              : 'No tools match your search'}
+            No tools match your search
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-[#64748B] dark:text-slate-400">
-            {categoryMeta && TOOLS.filter((t) => t.categoryId === categoryMeta.id).length === 0
-              ? `Version 1 of ToolNest launches with six live utilities across Text Tools, Image Tools, and Calculators. Browser-side ${categoryMeta.name} are planned for our next release.`
-              : 'Try clearing your search filter or browsing all six live tools.'}
+            Try clearing your search filter or browsing all {TOOLS.length} live tools.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
@@ -159,7 +156,7 @@ export default function AllToolsPage({ initialCategory }: AllToolsPageProps) {
               }}
               className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
             >
-              View All 6 Active Tools
+              View All {TOOLS.length} Active Tools
             </button>
           </div>
         </div>
