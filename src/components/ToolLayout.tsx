@@ -2,7 +2,7 @@ import { ChevronRight, ShieldCheck } from 'lucide-react';
 import React, { useMemo } from 'react';
 import { getCategoryById, ToolMeta, TOOLS } from '../config/tools';
 import { Link } from '../lib/router';
-import { useSeo } from '../lib/seo';
+import { buildCanonicalUrl, useSeo } from '../lib/seo';
 import { AdSlot } from './AdSlot';
 import { ToolIcon } from './ToolIcon';
 
@@ -19,6 +19,7 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: `${tool.name} – ToolNest`,
+      url: buildCanonicalUrl(tool.path),
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       description: tool.seoDescription,

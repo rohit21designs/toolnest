@@ -14,7 +14,7 @@ import { AdSlot } from '../components/AdSlot';
 import { CategoryIcon, ToolIcon } from '../components/ToolIcon';
 import { CATEGORIES, FAQ_ITEMS, toolBelongsToCategory, TOOLS, WHY_TOOLNEST_ITEMS } from '../config/tools';
 import { Link, useRouter } from '../lib/router';
-import { useSeo } from '../lib/seo';
+import { buildCanonicalUrl, useSeo } from '../lib/seo';
 
 const WHY_ICONS = [CheckCircle2, UserX, Lock, Zap];
 
@@ -32,7 +32,7 @@ export default function HomePage() {
         name: 'ToolNest',
         description:
           'Free tools. Simple solutions. Browser-side online utilities for text, images, and everyday calculations.',
-        url: typeof window !== 'undefined' ? window.location.origin : 'https://toolnest.app',
+        url: buildCanonicalUrl('/'),
       },
       {
         '@context': 'https://schema.org',

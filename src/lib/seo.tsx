@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+export const SITE_URL = 'https://toolnest.rohit21designs.workers.dev';
+
 export interface SeoConfig {
   title: string;
   description: string;
@@ -8,7 +10,13 @@ export interface SeoConfig {
 }
 
 function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
-  let el = document.querySelector(`meta[${attrName}="${attrValue}"]`) as HTMLMetaElement | null;
+  const matches = Array.from(
+    document.querySelectorAll(`meta[${attrName}="${attrValue}"]`)
+  ) as HTMLMetaElement[];
+  let el = matches[0] ?? null;
+  if (matches.length > 1) {
+    matches.slice(1).forEach((dup) => dup.remove());
+  }
   if (!el) {
     el = document.createElement('meta');
     el.setAttribute(attrName, attrValue);
@@ -18,13 +26,24 @@ function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: s
 }
 
 function upsertCanonical(href: string) {
-  let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  const matches = Array.from(
+    document.querySelectorAll('link[rel="canonical"]')
+  ) as HTMLLinkElement[];
+  let link = matches[0] ?? null;
+  if (matches.length > 1) {
+    matches.slice(1).forEach((dup) => dup.remove());
+  }
   if (!link) {
     link = document.createElement('link');
     link.setAttribute('rel', 'canonical');
     document.head.appendChild(link);
   }
   link.setAttribute('href', href);
+}
+
+export function buildCanonicalUrl(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return normalized === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalized}`;
 }
 
 export function useSeo({ title, description, path, structuredData }: SeoConfig) {
@@ -36,9 +55,8 @@ export function useSeo({ title, description, path, structuredData }: SeoConfig) 
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
 
-    const origin = window.location.origin;
     const currentPath = path ?? window.location.pathname;
-    const canonicalUrl = `${origin}${currentPath}`;
+    const canonicalUrl = buildCanonicalUrl(currentPath);
     upsertCanonical(canonicalUrl);
     upsertMeta('property', 'og:url', canonicalUrl);
 
