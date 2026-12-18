@@ -49,6 +49,7 @@ export function buildCanonicalUrl(path: string): string {
 export function useSeo({ title, description, path, structuredData }: SeoConfig) {
   useEffect(() => {
     document.title = title;
+    upsertMeta('name', 'robots', 'index, follow');
     upsertMeta('name', 'description', description);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);

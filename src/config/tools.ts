@@ -63,42 +63,47 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'File Converters',
     path: '/category/file-converters',
     description:
-      'Convert images, Word documents, PDFs, Excel spreadsheets, CSV, HTML, Markdown, and JSON privately in your browser.',
+      'Browser-side document converters and format utilities for Word, PDF, Excel, CSV, PowerPoint, images, HTML, Markdown, and JSON.',
     iconName: 'arrow-left-right',
   },
   {
     id: 'pdf-tools',
     name: 'PDF Tools',
     path: '/category/pdf-tools',
-    description: 'Merge, split, compress, and convert images to PDF locally inside your browser.',
+    description:
+      'Free PDF tools to merge, split, compress, and convert images or documents to PDF right inside your browser.',
     iconName: 'file-text',
   },
   {
     id: 'image-tools',
     name: 'Image Tools',
     path: '/category/image-tools',
-    description: 'Compress, resize, and convert JPG, PNG, WebP, and GIF images with zero uploads.',
+    description:
+      'Online image compressor, resizer, and image converter tools for JPG, PNG, WebP, and GIF with local browser processing.',
     iconName: 'image',
   },
   {
     id: 'text-tools',
     name: 'Text Tools',
     path: '/category/text-tools',
-    description: 'Count words, convert case, remove duplicate lines, and compare text diffs.',
+    description:
+      'Online word counter, case converter, duplicate line remover, and side-by-side text comparison utilities.',
     iconName: 'type',
   },
   {
     id: 'calculators',
     name: 'Calculators',
     path: '/category/calculators',
-    description: 'Solve percentage, exact age, GST tax, and loan EMI calculations with breakdowns.',
+    description:
+      'Fast online calculators for percentages, exact age, GST tax invoices, and monthly loan EMI amortization schedules.',
     iconName: 'calculator',
   },
   {
     id: 'developer-tools',
     name: 'Developer Tools',
     path: '/category/developer-tools',
-    description: 'Format, minify, and validate JSON payloads instantly inside your browser.',
+    description:
+      'Online JSON formatter, validator, minifier, and structured markup converters built for fast client-side workflows.',
     iconName: 'code',
   },
 ];

@@ -28,10 +28,17 @@ export default function HomePage() {
     () => [
       {
         '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'ToolNest',
+        url: buildCanonicalUrl('/'),
+        slogan: 'Free tools. Simple solutions.',
+      },
+      {
+        '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'ToolNest',
         description:
-          'Free tools. Simple solutions. Browser-side online utilities for text, images, and everyday calculations.',
+          'Find free online tools for PDF conversion, image editing, text processing, calculations and more. Fast, easy-to-use tools with no registration required.',
         url: buildCanonicalUrl('/'),
       },
       {
@@ -51,9 +58,9 @@ export default function HomePage() {
   );
 
   useSeo({
-    title: 'ToolNest – Free Online Tools for Everyone',
+    title: 'ToolNest – Free Online Tools for PDF, Images, Text & More',
     description:
-      'Free tools. Simple solutions. Powerful, simple and privacy-friendly online tools for word counting, case conversion, image compression, resizing, percentages, and age calculation.',
+      'Find free online tools for PDF conversion, image editing, text processing, calculations and more. Fast, easy-to-use tools with no registration required.',
     path: '/',
     structuredData,
   });
@@ -102,10 +109,11 @@ export default function HomePage() {
               Free tools. Simple solutions.
             </p>
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-[54px] lg:leading-[1.1]">
-              Free Online Tools for Everyone.
+              Free Online Tools for Everyday Tasks
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-blue-50/95 sm:text-lg">
-              Powerful, simple and free tools to make your everyday digital tasks easier.
+              Fast, free online tools for PDF conversion, image compression, word counting, JSON
+              formatting, document conversion, and everyday calculations—with no registration required.
             </p>
 
             {/* Large Search Box */}
@@ -327,6 +335,138 @@ export default function HomePage() {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900/60">
+          <h3 className="font-display text-lg font-bold text-[#0F172A] dark:text-white">
+            How ToolNest Works Across Every Category
+          </h3>
+          <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#64748B] dark:text-slate-300">
+            <p>
+              ToolNest organizes{' '}
+              <Link
+                to="/tools"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                {TOOLS.length} free online tools
+              </Link>{' '}
+              into six focused collections:{' '}
+              <Link
+                to="/category/pdf-tools"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                free PDF tools
+              </Link>{' '}
+              such as{' '}
+              <Link
+                to="/tools/merge-pdf"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                Merge PDF
+              </Link>{' '}
+              and{' '}
+              <Link
+                to="/tools/split-pdf"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                Split PDF
+              </Link>
+              ; an{' '}
+              <Link
+                to="/category/image-tools"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                online image compressor and converter suite
+              </Link>{' '}
+              led by{' '}
+              <Link
+                to="/tools/image-compressor"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                Image Compressor
+              </Link>{' '}
+              and{' '}
+              <Link
+                to="/tools/image-to-webp"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                Image to WebP
+              </Link>
+              ;{' '}
+              <Link
+                to="/category/text-tools"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                text utilities
+              </Link>{' '}
+              including the live{' '}
+              <Link
+                to="/tools/word-counter"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                Word Counter
+              </Link>
+              ;{' '}
+              <Link
+                to="/category/developer-tools"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                developer utilities
+              </Link>{' '}
+              featuring the{' '}
+              <Link
+                to="/tools/json-formatter"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                JSON Formatter and Validator
+              </Link>
+              ;{' '}
+              <Link
+                to="/category/calculators"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                online calculators
+              </Link>{' '}
+              for percentages, age, GST, and{' '}
+              <Link
+                to="/tools/emi-calculator"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                loan EMI schedules
+              </Link>
+              ; and{' '}
+              <Link
+                to="/category/file-converters"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                document and file converters
+              </Link>{' '}
+              including{' '}
+              <Link
+                to="/tools/word-to-pdf"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                Word to PDF
+              </Link>{' '}
+              and{' '}
+              <Link
+                to="/tools/excel-to-csv"
+                className="font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+              >
+                Excel to CSV
+              </Link>
+              .
+            </p>
+            <p>
+              To use any utility, search or select a category, enter text or upload your file, adjust
+              any options you need, and copy or download the finished output right away. No
+              registration, account, or subscription is required. All active tools process files
+              locally inside your web browser rather than sending documents to external servers; any
+              format constraints inherent to browser-only conversion (such as legacy binary{' '}
+              <code>.doc</code>, <code>.ppt</code>, or scanned image-only PDFs) are noted clearly on
+              each tool page.
+            </p>
+          </div>
         </div>
       </section>
 
